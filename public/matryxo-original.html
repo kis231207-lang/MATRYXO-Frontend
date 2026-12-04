@@ -82,7 +82,13 @@ function bg(x){return x.i!=null?'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0
 var P=[{n:"Copper Wire Scrap",c:"Metals",q:"12 tons",l:"Grade A",a:"₹8,40,000",e:"🔶",s:"Sri Devi Metals Pvt Ltd"},{n:"Aluminium Ingots",c:"Metals",q:"20 tons",l:"Grade B",a:"₹5,20,000",e:"🪙",s:"Kaveri Alloys"},{n:"Steel Coils",c:"Steel",q:"45 tons",l:"Grade A",a:"₹17,50,000",e:"🌀",s:"Madras Steel Works"},{n:"Plastic Granules",c:"Polymers",q:"8 tons",l:"Food grade",a:"₹3,10,000",e:"⚪",s:"Polyfab Industries"},{n:"Cotton Yarn Bales",c:"Textiles",q:"300 bales",l:"Grade A",a:"₹6,90,000",e:"🧶",s:"Tiruppur Spinners"},{n:"Rubber Sheets",c:"Rubber",q:"15 tons",l:"Grade C",a:"₹2,40,000",e:"⬛",s:"Kerala Rubber Co"}];
 var SL=[{t:"Featured: Copper Wire Scrap",s:"Lab approved, ready to ship",i:0,a:["pd",0]},{t:"New: Aluminium Ingots",s:"Listed today by Kaveri Alloys",i:1,a:["pd",1]},{t:"Steel Coils, 45 tons",s:"Grade A from Madras Steel Works",i:2,a:["pd",2]},{t:"Cotton Yarn Bales",s:"300 bales from Tiruppur Spinners",i:4,a:["pd",4]},{t:"Rubber Sheets",s:"15 tons from Kerala Rubber Co",i:5,a:["pd",5]},{t:"Go Premium",s:"Priority deals and faster approvals",g:"#B54708,#F5B301",a:["premium"]},{t:"Lab approvals in 24 hours",s:"Marketplace announcement",g:"#5925DC,#8B5CF6",a:["how"]}];
 var D=[{id:"D-1042",p:"Copper Wire Scrap",b:"Anil Traders",s:"Sri Devi Metals Pvt Ltd",st:"Active",d:"05 Dec 2026",t:"10:30 AM",bl:"Coimbatore",sl:"Chennai"},{id:"D-1038",p:"Steel Coils",b:"Rajan Constructions",s:"Madras Steel Works",st:"Completed",d:"28 Nov 2026",t:"02:00 PM",bl:"Madurai",sl:"Chennai"},{id:"D-1045",p:"Rubber Sheets",b:"Meena Rubber Mart",s:"Kerala Rubber Co",st:"Pending",d:"08 Dec 2026",t:"11:15 AM",bl:"Salem",sl:"Kochi"}];
-var N=[{t:"Anil Traders accepted your offer",x:"Copper Wire Scrap · Deal D-1042",r:0,deal:0},{t:"New deal request",x:"Meena Rubber Mart wants Rubber Sheets",r:0,deal:2},{t:"Documents verified",x:"Your company registration is approved",r:1}];
+var N=[
+    {
+        t:"Documents verified",
+        x:"Your company registration is approved. You can now access your Seller Home page.",
+        r:0
+    }
+];
 var M={"Customer Care":[["th","Hi! How can we help you today?"]],"Anil Traders":[["th","Can we confirm the pickup time?"]],"Kavya Exports":[["th","Samples will reach you tomorrow."]]};
 var CV=[["Customer Care","headset","Hi! How can we help you today?"],["Anil Traders","building","Can we confirm the pickup time?"],["Kavya Exports","box","Samples will reach you tomorrow."]];
 var st=[],cur="login",pr={},tm,ev=false,pv=false,tab="Active",sw={a:1,b:1,c:0},lang="English",fp=1;
@@ -95,8 +101,17 @@ function nav(s){st=[];if(s!="home")st.push(["home",{}]);cur=s;pr={};draw()}
 function hd(t){return '<div class="hd"><button class="back" onclick="back()" aria-label="Back">'+ic("back",20)+'</button>'+t+'</div>'}
 function row(i,t,a){return '<button class="row" onclick="'+a+'"><span class="ri">'+ic(i,20)+'</span>'+t+'<span class="ar">›</span></button>'}
 function kv(a,b){return '<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>'}
-function card(i){var p=P[i];return '<div class="pc" onclick="go(\'pd\','+i+')"><div class="pi">'+im(i,p)+'</div><b>'+p.n+'</b><p>'+p.c+'</p><p>'+p.q+' · '+p.l+'</p><div class="am">'+p.a+'</div><button>'+T("vd")+'</button></div>'}
-function nvb(){var a=[["home","home","hm"],["search","search","sr"],["messages","send","ms"],["profile","user","pf"]];
+function card(i) {
+    var p = P[i];
+    return '<div class="pc" onclick="go(\'pd\',' + i + ')">' +
+        '<div class="pi">' + im(i, p) + '</div>' +
+        '<b>' + p.n + '</b>' +
+        '<p>' + p.c + '</p>' +
+        '<p>' + p.q + ' · ' + p.l + '</p>' +
+        '<button>' + T("vd") + '</button>' +
+        '</div>';
+}
+function nvb(){var a=[["home","home","hm"],["profile","user","pf"]];
 var on=MAIN.hasOwnProperty(cur)?cur:"";if(!MAIN.hasOwnProperty(cur)){if(["mp","ep","chat","deals","dd","help","set"].indexOf(cur)>-1)on="profile";}
 return '<div class="nav">'+a.map(function(x){return '<button class="'+(on==x[0]?"on":"")+'" onclick="nav(\''+x[0]+'\')" aria-label="'+T(x[2])+'"><span>'+(x[0]=="profile"&&PH?'<img src="'+PH+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid '+(on=="profile"?"var(--pr)":"transparent")+'">':ic(x[1],26))+'</span></button>'}).join("")+'</div>'}
 var SC={
@@ -109,18 +124,37 @@ forgot:function(){var h=hd("Reset password");if(fp==1)return h+'<p class="sub">E
 if(fp==2)return h+'<p class="sub">Enter the code we sent to your email. (Demo: any 6 digits)</p><input id="fc" class="in" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="margin-bottom:12px"><div id="fm" class="msg"></div><button class="b" onclick="fs(2)">Verify code</button>';
 if(fp==3)return h+'<p class="sub">Choose a new password.</p><input id="fn" class="in" type="password" placeholder="New password" oninput="pk(\'fn\')" style="margin-bottom:4px">'+pwui("fn")+'<div id="fm" class="msg"></div><button class="b" onclick="fs(3)">Save password</button>';
 return h+'<div class="c" style="text-align:center;padding:30px"><div style="color:var(--ok);display:flex;justify-content:center">'+ic("checkc",48)+'</div><div class="h">Password updated</div><p class="sub">You can log in with your new password.</p><button class="b" onclick="st=[];cur=\'login\';draw()">Back to login</button></div>'},
-home:function(){return '<div class="top"><div style="display:flex;align-items:center;gap:10px"><div class="logo">MATRYXO</div><button class="ic crown" onclick="go(\'premium\')" aria-label="Premium">'+ic("crown",20)+'</button></div><button class="ic" onclick="nav(\'notes\')" aria-label="Notifications" style="position:relative">'+ic("bell",20)+(N.some(function(n){return !n.r})?'<span class="dot" style="position:absolute;top:6px;right:8px;width:10px;height:10px;border:2px solid var(--bg)"></span>':'')+'</button></div>'
-+'<div style="position:relative;margin-bottom:14px"><span class="si">'+ic("search",18)+'</span><input class="in" style="padding-left:42px" placeholder="'+T("sph")+'" readonly onclick="nav(\'search\')"></div><div id="sl" class="car">'+SL.map(function(x){return '<div class="sl" style="background:'+bg(x)+'" onclick="go(\''+x.a[0]+'\','+(x.a.length>1?x.a[1]:0)+')"><b>'+x.t+'</b><span>'+x.s+'</span></div>'}).join("")+'</div><div class="dots" id="dots"></div>'
-+'<div class="two"><button class="big" onclick="go(\'dash\',{r:\'Seller\'})"><div>'+ic("factory",30)+'</div>'+T("sell")+'</button><button class="big" onclick="go(\'dash\',{r:\'Buyer\'})"><div>'+ic("cart",30)+'</div>'+T("buy")+'</button></div>'
-+row("bulb",T("how"),"go(\'how\')")+'<div class="h" style="font-size:18px;margin:14px 0 10px">'+T("prod")+'</div><div class="pg">'+P.map(function(p,i){return card(i)}).join("")+'</div>'},
+home:function(){
+    return '<div class="top"><div style="display:flex;align-items:center;gap:10px"><div class="logo">MATRYXO</div><button class="ic crown" onclick="go(\'premium\')" aria-label="Premium">'+ic("crown",20)+'</button></div><button class="ic" onclick="nav(\'notes\')" aria-label="Notifications" style="position:relative">'+ic("bell",20)+(N.some(function(n){return !n.r})?'<span class="dot" style="position:absolute;top:6px;right:8px;width:10px;height:10px;border:2px solid var(--bg)"></span>':'')+'</button></div>'
+    +'<div id="sl" class="car">'+SL.map(function(x){return '<div class="sl" style="background:'+bg(x)+'" onclick="go(\''+x.a[0]+'\','+(x.a.length>1?x.a[1]:0)+')"><b>'+x.t+'</b><span>'+x.s+'</span></div>'}).join("")+'</div><div class="dots" id="dots"></div>'
+    +'<div class="two"><button class="big" onclick="go(\'dash\',{r:\'Seller\'})"><div>'+ic("factory",30)+'</div>'+T("sell")+'</button><button class="big" onclick="go(\'dash\',{r:\'Buyer\'})"><div>'+ic("cart",30)+'</div>'+T("buy")+'</button></div>'
+    +row("bulb",T("how"),"go(\'how\')")+'<div class="h" style="font-size:18px;margin:14px 0 10px">'+T("prod")+'</div><div class="pg">'+P.map(function(p,i){return card(i)}).join("")+'</div>'
+},
 dash:function(){return hd(pr.r+" dashboard")+'<div class="c" style="text-align:center;padding:30px"><div style="color:var(--pr);display:flex;justify-content:center">'+ic("tool",44)+'</div><div class="h">'+pr.r+' dashboard</div><p class="sub">This screen is built in the next step of the project.</p><button class="b" onclick="back()">Back to home</button></div>'},
 premium:function(){return hd("Premium")+'<div class="sl" style="background:linear-gradient(135deg,#B54708,#F5B301);cursor:default"><b>MATRYXO Premium</b><span>For serious buyers and sellers</span></div>'+['Priority document verification','Featured product listing','Dedicated Customer Care agent','Early access to new deals'].map(function(x){return '<div class="c" style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok);display:flex">'+ic("check",18)+'</span>'+x+'</div>'}).join("")+'<button class="b" onclick="toast(\'Premium request sent\')">Request Premium</button>'},
-pd:function(){var p=P[pr];return hd("Product details")+'<div class="pi" style="height:190px;font-size:70px;border-radius:16px">'+im(pr,p)+'</div><div class="h" style="margin-top:10px">'+p.n+'</div><div class="c">'+kv("Category",p.c)+kv("Available quantity",p.q)+kv("Quality",p.l)+kv("Estimated amount",p.a)+kv("Seller",p.s)+'</div><button class="b" onclick="toast(\'Log in as Buyer to add to cart\')">Add to cart</button>'},
+pd:function(){
+    var p=P[pr];
+    return hd("Product details")
+    +'<div class="pi" style="height:190px;font-size:70px;border-radius:16px">'+im(pr,p)+'</div>'
+    +'<div class="h" style="margin-top:10px">'+p.n+'</div>'
+    +'<div class="c">'
+    +kv("Category",p.c)
+    +kv("Available quantity",p.q)
+    +kv("Quality",p.l)
+    +kv("Seller",p.s)
+    +'</div>'
+    +'<button class="b" onclick="toast(\'Log in as Buyer to add to cart\')">Add to cart</button>'
+},
 how:function(){return hd("How it works")+[["file","Seller lists a product","Upload the product passport and details."],["check","Admin verifies documents","Company and product documents are checked."],["deal","Buyer makes a deal","Buyer adds to cart and confirms the deal."],["truck","Delivery","Pickup and delivery details are shared with both sides."]].map(function(x,i){return '<div class="c" style="display:flex;gap:14px;align-items:center"><div class="ic" style="flex:none">'+ic(x[0],22)+'</div><div><b>'+(i+1)+'. '+x[1]+'</b><p class="sub" style="margin:2px 0 0">'+x[2]+'</p></div></div>'}).join("")},
 search:function(){return '<input id="sq" class="in" placeholder="Search by product, category or company" oninput="sr()" style="margin-bottom:14px"><div id="sres"></div>'},
 messages:function(){return hd(T("ms"))+CV.map(function(c){return '<button class="row" onclick="go(\'chat\',\''+c[0]+'\')"><span class="ri" style="width:44px;height:44px">'+ic(c[1],22)+'</span><span><b>'+c[0]+'</b><br><span style="color:var(--mu);font-size:13px">'+c[2]+'</span></span><span class="ar">›</span></button>'}).join("")},
 chat:function(){return hd(pr)+'<div id="cm">'+M[pr].map(function(m){return '<div class="bub '+m[0]+'">'+m[1]+'</div>'}).join("")+'</div><div class="fr" style="margin-top:12px"><input id="ci" class="in" placeholder="Type a message" onkeydown="if(event.key==\'Enter\')sm()"><button class="b2" onclick="sm()" style="padding:0 16px">Send</button></div>'},
-notes:function(){return '<div class="top"><div class="hd" style="margin:0"><button class="back" onclick="back()" aria-label="Back">'+ic("back",20)+'</button>'+T("notif")+'</div><button class="b2" style="padding:8px 12px" onclick="N.forEach(function(n){n.r=1});draw()">'+T("mar")+'</button></div>'+N.map(function(n,i){return '<button class="row" onclick="N['+i+'].r=1;'+(n.deal!=null?'go(\'dd\','+n.deal+')':'draw()')+'"><span class="dot '+(n.r?"rd":"")+'"></span><span><b>'+n.t+'</b><br><span style="color:var(--mu);font-size:13px">'+n.x+'</span></span></button>'}).join("")},
+notes:function(){
+    return '<div class="top"><div class="hd" style="margin:0"><button class="back" onclick="back()" aria-label="Back">'+ic("back",20)+'</button>'+T("notif")+'</div><button class="b2" style="padding:8px 12px" onclick="N.forEach(function(n){n.r=1});draw()">'+T("mar")+'</button></div>'
+    +N.map(function(n,i){
+        return '<button class="row" onclick="N['+i+'].r=1;draw()"><span class="dot '+(n.r?"rd":"")+'"></span><span><b>'+n.t+'</b><br><span style="color:var(--mu);font-size:13px">'+n.x+'</span></span></button>';
+    }).join("");
+},
 profile:function(){return hd(T("pf"))+row("user",T("mp"),"go(\'mp\')")+row("edit",T("ep"),"go(\'ep\')")+row("send",T("ms"),"go(\'messages\')")+row("bell",T("notif"),"go(\'notes\')")+row("deal",T("deals"),"go(\'deals\')")+row("help",T("help"),"go(\'help\')")+row("sliders",T("set"),"go(\'set\')")+row("logout",T("out"),"go(\'out\')")},
 mp:function(){return hd(T("mp"))+'<div class="c" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:8px">'+av(84)+'</div><b>'+esc(U.name)+'</b><p class="sub" style="margin:2px 0 0">'+esc(U.company||"Company not added")+'</p></div><div class="c">'+kv("Email",esc(U.email))+kv("Phone",fph(U.phone))+kv("Company",esc(U.company||"Not added"))+kv("Password","••••••••")+kv("Verification",'<span class="tag">Verified</span>')+'</div>'},
 ep:function(){return hd(T("ep"))+'<div style="text-align:center;margin-bottom:16px"><div style="display:flex;justify-content:center;margin-bottom:10px">'+av(96)+'</div><input id="pfi" type="file" accept="image/*" hidden onchange="pp(this)"><button class="b2" style="padding:10px 16px" onclick="$(\'pfi\').click()">'+(PH?"Change photo":"Add photo")+'</button>'+(PH?' <button class="b2" style="padding:10px 16px;background:none;color:var(--er)" onclick="rp()">Remove photo</button>':'')+'</div><p class="lab">Full name</p><input id="en" class="in" value="'+esc(ED?ED.n:U.name)+'" style="margin-bottom:10px"><p class="lab">Company</p><input id="ec" class="in" placeholder="Your company name" value="'+esc(ED?ED.c:U.company)+'" style="margin-bottom:10px"><p class="lab">Email</p><input class="in" value="'+esc(U.email)+'" disabled style="margin-bottom:10px"><p class="lab">Phone</p><input id="eph" class="in" inputmode="tel" value="'+esc(ED?ED.p:fph(U.phone))+'" style="margin-bottom:6px"><div id="em3" class="msg"></div><button class="b" onclick="sv()">Save changes</button>'},
