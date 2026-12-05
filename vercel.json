@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!matryxo-original\\.html|images/|assets/|favicon\\.svg|icons\\.svg).*)", "destination": "/index.html" }
+  ]
+}

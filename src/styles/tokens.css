@@ -1,0 +1,29 @@
+/* MATRYXO design tokens. Values match the approved Common Home / Login. */
+:root {
+  --primary: #155eef;
+  --primary-hover: #0f4ed1;
+  --primary-soft: #eaf1ff;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #101828;
+  --muted: #667085;
+  --border: #e4e7ec;
+  --ok: #12b76a;
+  --ok-text: #067647;
+  --ok-soft: #e7f8ef;
+  --warn-text: #b54708;
+  --warn-soft: #fff4e5;
+  --danger: #d92d20;
+  --danger-soft: #fdecea;
+  --gold: #f5b301;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sidebar-w: 264px;
+  --topbar-h: 64px;
+  --bottom-h: 64px;
+}

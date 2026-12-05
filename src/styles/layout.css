@@ -1,0 +1,49 @@
+/* Portal shell: sidebar on desktop, bottom nav (Seller/Buyer) or drawer (Care/Admin) on small screens. */
+.shell { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+.sidebar { background: var(--card); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 18px 12px; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 14px; }
+.brand-logo { font-weight: 700; font-size: 20px; letter-spacing: .5px; color: var(--primary); }
+.brand-role { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+.nav-group { margin-top: 12px; padding: 0 10px 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: background .15s; }
+.nav-link:hover { background: var(--bg); }
+.nav-link.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.nav-link .nav-lock { margin-left: auto; color: var(--muted); }
+.sidebar-foot { margin-top: auto; padding-top: 16px; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 20; height: var(--topbar-h); display: flex; align-items: center; gap: 12px; padding: 0 24px; padding-top: env(safe-area-inset-top, 0px); background: rgba(245, 247, 251, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.topbar .grow { font-weight: 600; }
+.menu-btn { display: none; }
+.user-chip { display: flex; align-items: center; gap: 10px; }
+.user-chip .who { text-align: right; line-height: 1.25; }
+.user-chip .who small { color: var(--muted); font-size: 12px; }
+.content { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; flex: 1; }
+.content-narrow { max-width: 720px; }
+
+.bottom-nav { display: none; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(16, 24, 40, .45); z-index: 60; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; background: var(--card); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); max-height: 78vh; overflow-y: auto; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); z-index: 61; background: var(--card); padding: 18px 12px; overflow-y: auto; transform: translateX(-100%); transition: transform .2s; }
+.drawer.open { transform: none; }
+
+/* Staff / demo pages */
+.center-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.auth-card { width: 100%; max-width: 400px; background: #fff; border-radius: 20px; padding: 28px 22px; border: 1px solid var(--border); }
+.auth-card .brand-logo { font-size: 28px; text-align: center; display: block; }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: none; }
+  .topbar { padding-left: 14px; padding-right: 14px; }
+  .content { padding: 16px 14px calc(var(--bottom-h) + 24px); }
+  .shell.has-bottom .main { padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px)); }
+  .menu-btn { display: grid; }
+  .user-chip .who { display: none; }
+  .bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--card); border-top: 1px solid var(--border); }
+  .bn-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 500; padding: 6px 2px; min-width: 0; }
+  .bn-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .bn-item.active { color: var(--primary); font-weight: 600; }
+}
+@media (min-width: 901px) { .sheet, .sheet-backdrop, .drawer { display: none; } }
